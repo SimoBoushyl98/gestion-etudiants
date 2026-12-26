@@ -6,8 +6,7 @@ const { validateStudent } = require("../app");
 // Cas nominal : des données correctes doivent être acceptées
 test("accepte un étudiant avec des données valides", () => {
   const result = validateStudent("Sara Amrani", "sara@example.com");
-  // Étape H : assertion volontairement FAUSSE pour prouver que la CI bloque la publication
-  expect(result.valid).toBe(false);
+  expect(result.valid).toBe(true);
 });
 
 // Champ obligatoire : un nom vide doit être refusé
