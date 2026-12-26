@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<!-- Page principale : formulaire d'ajout et liste des étudiants (TP CI/CD) -->
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <!-- Adapte la largeur à l'écran pour un affichage correct sur mobile -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gestion des étudiants</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <h1>Gestion des étudiants</h1>
+
+    <!-- Formulaire de saisie, validé par validateStudent (app.js).
+         Attention : type="email" active aussi le contrôle natif du navigateur,
+         qui bloque l'envoi (bulle d'erreur) si l'adresse ne contient pas de "@". -->
+    <form id="student-form">
+      <label for="name">Nom complet</label>
+      <input id="name" type="text" placeholder="Ex. Sara Amrani">
+
+      <label for="email">Adresse e-mail</label>
+      <input id="email" type="email" placeholder="sara@example.com">
+
+      <button type="submit">Ajouter</button>
+    </form>
+
+    <!-- Zone de retour : aria-live annonce le message aux lecteurs d'écran -->
+    <p id="message" aria-live="polite"></p>
+
+    <!-- Liste remplie dynamiquement par script.js depuis localStorage -->
+    <h2>Liste des étudiants</h2>
+    <ul id="student-list"></ul>
+  </main>
+
+  <!-- app.js d'abord : script.js utilise la fonction validateStudent qu'il définit -->
+  <script src="app.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

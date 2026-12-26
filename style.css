@@ -1,0 +1,39 @@
+/* Styles de l'application Gestion des étudiants */
+
+/* ── Page ─────────────────────────────────────────── */
+body {
+  font-family: Arial, sans-serif;
+  background: #f2f5f8;
+  margin: 0;
+  padding: 30px;
+}
+
+/* Carte blanche centrée, largeur limitée pour rester lisible */
+.container {
+  max-width: 650px;
+  margin: auto;
+  background: white;
+  padding: 25px;
+  border-radius: 10px;
+}
+
+/* ── Formulaire ───────────────────────────────────── */
+/* Chaque label sur sa propre ligne, au-dessus de son champ */
+label { display: block; margin-top: 12px; }
+
+/* border-box : le padding reste inclus dans les 100 % pour ne pas déborder */
+input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px;
+  margin-top: 5px;
+}
+
+button {
+  margin-top: 15px;
+  padding: 10px 18px;
+  cursor: pointer;
+}
+
+/* Hauteur réservée pour que la page ne saute pas quand un message apparaît */
+#message { min-height: 20px; }

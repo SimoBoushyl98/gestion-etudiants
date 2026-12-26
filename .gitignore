@@ -1,0 +1,5 @@
+# Dépendances npm : recréées par "npm ci" à partir de package-lock.json, inutile de les versionner
+node_modules/
+
+# Fichier système macOS créé automatiquement dans chaque dossier
+.DS_Store
