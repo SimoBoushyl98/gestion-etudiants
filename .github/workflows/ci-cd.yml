@@ -1,0 +1,78 @@
+# Pipeline CI/CD : teste l'application avec Jest puis la publie sur GitHub Pages si les tests réussissent.
+name: CI-CD Gestion Etudiants
+
+# ── Déclencheurs ──────────────────────────────────────
+# Le pipeline démarre à chaque push sur main et à chaque Pull Request visant main
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+# Droits minimaux par défaut : lecture seule du code (principe du moindre privilège)
+permissions:
+  contents: read
+
+jobs:
+  # ── Job 1 : Intégration continue (CI) ───────────────
+  tests:
+    name: Tests automatises
+    runs-on: ubuntu-latest   # machine virtuelle Linux neuve fournie par GitHub à chaque exécution
+
+    steps:
+      # Copie le code du dépôt dans la machine virtuelle
+      - name: Recuperer le code
+        uses: actions/checkout@v4
+
+      # Installe Node.js 20 ; cache: npm réutilise les paquets téléchargés lors des exécutions précédentes
+      - name: Installer Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      # npm ci installe exactement les versions de package-lock.json (installation reproductible)
+      - name: Installer les dependances
+        run: npm ci
+
+      # Un test en échec renvoie un code de sortie non nul : le job devient rouge et bloque le déploiement
+      - name: Executer les tests
+        run: npm test
+
+  # ── Job 2 : Déploiement continu (CD) ────────────────
+  deploy:
+    name: Publier le site
+    needs: tests   # ne démarre que si le job "tests" a réussi
+    # Publication réservée aux push sur main : une Pull Request est testée mais jamais publiée
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+
+    # Droits supplémentaires requis par GitHub Pages, accordés uniquement à ce job
+    permissions:
+      contents: read
+      pages: write      # publier sur GitHub Pages
+      id-token: write   # jeton OIDC prouvant que le déploiement vient bien de ce workflow
+
+    # Environnement "github-pages" : l'URL du site s'affiche dans le résumé de l'exécution
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Recuperer le code
+        uses: actions/checkout@v4
+
+      # Prépare la configuration Pages du dépôt (URL de base du site)
+      - name: Configurer GitHub Pages
+        uses: actions/configure-pages@v5
+
+      # Empaquette le dossier racine (index.html, CSS, JS) en artefact ; .git et .github sont exclus
+      - name: Preparer les fichiers du site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+
+      # Publie l'artefact ; l'id permet de lire page_url utilisé dans "environment" ci-dessus
+      - name: Deployer le site
+        id: deployment
+        uses: actions/deploy-pages@v4
